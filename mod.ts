@@ -3,6 +3,7 @@ import { glob, pattern as p } from "@flint/framework";
 import sharp from "sharp";
 import * as Path from "@std/path";
 import * as Fs from "@std/fs";
+import { cwd } from "node:process";
 
 type FlintImageExtensions = "jpeg" | "webp" | "avif";
 
@@ -40,7 +41,7 @@ export default function (
           if (params.name) {
             let img = sharp(
               `${
-                Path.join(Deno.cwd(), app.config().src, directory)
+                Path.join(cwd(), app.config().src, directory)
               }/${params.name}.${ext}`,
             );
 
